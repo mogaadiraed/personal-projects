@@ -1,0 +1,16 @@
+# Alama - exact versions this app was built and tested with (Python 3.12, Windows 11, NVIDIA GPU).
+# Install everything:  python -m pip install -r requirements.txt
+# No NVIDIA GPU? Delete the 3 torch lines: ultralytics then installs plain torch (CPU, about 240 ms a picture instead of 10).
+--extra-index-url https://download.pytorch.org/whl/cu132
+torch==2.15.0+cu132
+torchvision==0.29.2+cu132
+
+streamlit==1.67.0
+pandas==3.0.6
+numpy==2.5.3
+opencv-python==5.1.0.95
+altair==6.3.0
+ultralytics==8.4.220
+
+# Only to flash the ESP32-CAM firmware (esp32cam/):
+platformio==6.2.0

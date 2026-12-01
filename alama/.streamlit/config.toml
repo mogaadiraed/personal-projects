@@ -1,0 +1,47 @@
+# Alama - Streamlit settings: server, colours, fonts.
+# Streamlit reads this file from the folder you start it in, so always start the app from this folder (run_app.bat does).
+
+[server]
+enableStaticServing = true      # serves static/* at app/static/* (fonts, road.svg, demo frames, icon)
+runOnSave = false
+maxUploadSize = 1000            # MB: videos of a drive (Settings > Camera)
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showSidebarNavigation = false   # we draw our own navy "rail" navigation
+
+[theme]
+base = "light"
+primaryColor = "#2f6bff"
+backgroundColor = "#f4f7ff"
+secondaryBackgroundColor = "#eef3ff"
+textColor = "#0b1b44"
+linkColor = "#2150d8"
+borderColor = "#dbe4f8"
+showWidgetBorder = true
+baseRadius = "10px"
+buttonRadius = "10px"
+baseFontSize = 15
+font = "Figtree, sans-serif"
+headingFont = "Bricolage, Figtree, sans-serif"
+chartCategoricalColors = ["#2F6BFF", "#00A6C8", "#6C5CE7", "#0F9D6E", "#E8A31A", "#E5484D", "#0E7490", "#C2410C", "#4F46E5", "#0891B2"]
+
+[[theme.fontFaces]]
+family = "Figtree"
+url = "app/static/fonts/body.woff2"
+weight = "300 900"
+
+[[theme.fontFaces]]
+family = "Bricolage"
+url = "app/static/fonts/display.woff2"
+weight = "200 800"
+
+[theme.sidebar]
+backgroundColor = "#0a1f4d"
+secondaryBackgroundColor = "#183a85"
+textColor = "#dbe7ff"
+primaryColor = "#6fa0ff"
+borderColor = "#2a4a8f"

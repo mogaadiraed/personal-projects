@@ -1,0 +1,8 @@
+/* Night driving: same palette, darker surfaces (less glare at night). Added after style.css when Night is on. */
+:root{--panel:#0c1a3d; --tile:#122554; --line:#1f3468; --text:#e3eaff; --muted:#93a6d3; --head:#ffffff; --mist:#122554; --sky:#1b3170}
+.stApp,[data-testid="stAppViewContainer"],[data-testid="stMain"],[data-testid="stBottom"]>div{background:#050d24 !important}
+[data-testid="stMain"] p,[data-testid="stMain"] label,[data-testid="stMain"] span,[data-testid="stMain"] li,[data-testid="stWidgetLabel"] *{color:var(--text)}
+[data-testid="stMain"] button[kind="secondary"]{background:#122554 !important;border-color:#2a4180 !important;color:#e3eaff !important}
+[data-testid="stMain"] [data-baseweb="select"]>div,[data-testid="stMain"] input,[data-testid="stMain"] [data-baseweb="input"]{background:#122554 !important;color:#e3eaff !important;border-color:#2a4180 !important}
+.note{background:#122554;color:#e3eaff} .lvl.info{background:#1b3170;color:#bcd0ff}
+.lvl.warning{background:#3d2c05;color:#ffcf70} .lvl.critical{background:#45121a;color:#ff9aa1}
