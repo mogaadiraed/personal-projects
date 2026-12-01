@@ -81,6 +81,9 @@ NUM = '<text x="{x}" y="{y}" text-anchor="middle" font-family="Arial,Helvetica,s
 PARK = f'<rect x="3" y="3" width="34" height="34" rx="7" fill="{BLUE}"/>' + NUM.format(x=20, y=28.5, fs=22, c="#fff", t="P")
 BLUE_RING = f'<circle cx="20" cy="20" r="16.5" fill="{BLUE}" stroke="{RED}" stroke-width="5"/>'
 ICONS = {
+    "STOP": f'<path d="M12.7 1.5h14.6L38.5 12.7v14.6L27.3 38.5H12.7L1.5 27.3V12.7z" fill="{RED}"/>'
+        '<path d="M13.7 4.1h12.6l9.6 9.6v12.6l-9.6 9.6H13.7l-9.6-9.6V13.7z" fill="none" stroke="#fff" stroke-width="1.4"/>'
+        + NUM.format(x=20, y=23.9, fs=10.5, c="#fff", t="STOP"),
     "give way": f'<path d="M4 8h32L20 35z" fill="#fff" stroke="{RED}" stroke-width="4" stroke-linejoin="round"/>',
     "no entry": f'<circle cx="20" cy="20" r="18" fill="{RED}"/><rect x="8" y="16.5" width="24" height="7" rx="1.5" fill="#fff"/>',
     "no parking": BLUE_RING + f'<path d="M9.5 9.5L30.5 30.5" stroke="{RED}" stroke-width="4.5"/>',
@@ -114,15 +117,21 @@ def svg_img(inner, size, box=40, cls="sg"):
 
 
 @lru_cache(maxsize=256)
+def _speed_num(n):
+    """The number inside a speed sign; 3 digits (100) get a smaller font so they fit in the ring."""
+    small = len(str(n)) > 2
+    return NUM.format(x=20, y=24.3 if small else 25.5, fs=11 if small else 15, c=INK, t=n)
+
+
 def sign_icon(label, size=40, limit=None):
     if label == "over speed":    # speed sign with a red "!" badge
-        inner = (RING + NUM.format(x=20, y=25.5, fs=15, c=INK, t=limit or "!")
+        inner = (RING + _speed_num(limit or "!")
                  + '<circle cx="32" cy="32" r="7" fill="#d8434b" stroke="#fff" stroke-width="2"/>' + NUM.format(x=32, y=35.6, fs=10, c="#fff", t="!"))
     elif label is None:          # missed-sign report
         inner = ('<circle cx="20" cy="20" r="17" fill="#fff0cf" stroke="#d98a00" stroke-width="2.5" stroke-dasharray="4 3"/>'
                  + NUM.format(x=20, y=27, fs=20, c="#8a5600", t="?"))
     elif speed_of(label):
-        inner = RING + NUM.format(x=20, y=25.5, fs=15, c=INK, t=speed_of(label))
+        inner = RING + _speed_num(speed_of(label))
     else:
         inner = ICONS.get(label, RING + NUM.format(x=20, y=26, fs=16, c=INK, t="?"))
     return svg_img(inner, size)
@@ -169,7 +178,7 @@ def speed_card(limit, fresh, speed=None, how="simulated"):
         return ('<div class="speedbox"><div class="sign none">–</div><div class="txt"><div class="big">No speed limit yet</div>'
                 f'<div class="sub">Shown once a limit is seen in 3 of 5 frames</div>{gps}</div></div>')
     over = speed is not None and speed > limit + 5
-    return (f'<div class="speedbox"><div class="sign{" pop" if fresh else ""}">{limit}</div>'
+    return (f'<div class="speedbox"><div class="sign{" pop" if fresh else ""}{" d3" if limit >= 100 else ""}">{limit}</div>'
             f'<div class="txt{" over" if over else ""}"><div class="big">Limit {limit} km/h</div>'
             f'<div class="sub">{"Slow down" if over else "Confirmed over several frames"}</div>{gps}</div></div>')
 

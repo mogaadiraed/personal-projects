@@ -20,9 +20,9 @@ BETA = Path(__file__).resolve().parent.parent
 MODEL_DIR = BETA / "models"                                       # the model files (.pt)
 Det = namedtuple("Det", "cls_id label conf x1 y1 x2 y2")      # box corners are 0..1 of the picture size
 KNOWN = {"models/best.pt": ("recommended", "best epoch (43) of the v8s run, which stopped early at epoch 83"),
-         "models/last.pt": ("ok", "last epoch (83), scores lower than best"),
+         "models/best_v2.pt": ("ok", "v2: 24 signs (adds STOP and speed limits 20-100), fine-tuned from best.pt"),
          "models/yolov8s.pt": ("base", "pretrained COCO model, it does not know road signs")}
-CAR_MODELS = {"v8s best": "models/best.pt"}
+CAR_MODELS = {"v8s best": "models/best.pt", "v8s v2": "models/best_v2.pt"}
 _gpu = threading.Lock()                                           # one model call at a time (a call can hold many pictures)
 PROCESS = r"\\.\pipe\alama-model" if os.name == "nt" else ("127.0.0.1", 8590)   # where the model process (model_server.py) listens: this computer only
 
@@ -172,7 +172,7 @@ def match(dets, truth, thr=0.5):
     used = set()
     for t in truth:
         tbox = (t["x1"], t["y1"], t["x2"], t["y2"])
-        hit = next((i for i, d in enumerate(dets) if i not in used and d.cls_id == t["cls_id"] and iou(d[3:], tbox) >= thr), None)
+        hit = next((i for i, d in enumerate(dets) if i not in used and d.label == t["label"] and iou(d[3:], tbox) >= thr), None)
         if hit is not None:
             used.add(hit)
     return len(used), len(dets) - len(used)

@@ -1,10 +1,10 @@
 # Alama: in-car road-sign alerts
 
 Alama watches the road through a camera and warns the driver about Tunisian road signs.
-A YOLOv8s model trained on 16 signs checks every picture on the GPU; confirmed signs become alerts on screen,
+A YOLOv8s model trained on Tunisian road signs (16, or 24 with the v2 model) checks every picture on the GPU; confirmed signs become alerts on screen,
 with a beep and a voice line, and every alert is kept with its picture for the fleet owner.
 
-The app is built with Streamlit. This folder holds the app, the trained model (`models/best.pt`) and the
+The app is built with Streamlit. This folder holds the app, the two trained models (`models/`) and the
 ESP32-CAM firmware, so it works right after download.
 
 ## Overview
@@ -53,7 +53,7 @@ The first start creates the database `data/alama.db` with demo data (3 customers
   requirements.txt     exact package versions
   views/               one file per screen: login, live, alerts, fleet, admin, model_lab, settings
   core/                the logic, used by the screens
-    alerts.py          the 16 signs, their level, voice lines, 3-of-5 confirmation      <- edit alert rules here
+    alerts.py          the 24 signs, their level, voice lines, 3-of-5 confirmation      <- edit alert rules here
     camera.py          picture sources (PC camera, ESP32-CAM, video file) and the batcher
     model.py           find, load and run the YOLO model files
     data.py            accounts, passwords, the SQLite database, demo data, videos, retraining ZIP
@@ -61,7 +61,7 @@ The first start creates the database `data/alama.db` with demo data (3 customers
   static/              theme CSS, fonts, icons, live.js (GPS, full screen), audio.js (beep, voice), demo/ (11 test frames)
   esp32cam/            ESP32-CAM firmware (esp32cam.ino) and its PlatformIO settings
   tools/               check.py (tests the whole app), detect.py (the model alone, in a window)
-  models/              the trained model (best.pt) and its saved test scores; extra .pt files go here
+  models/              the trained models (best.pt, best_v2.pt) and saved test scores; extra .pt files go here
   docs/                PDF reports (see Documents)
   data/                made by the app, not in git: database, uploaded videos, model-process password
   .streamlit/          config.toml: colours, fonts, upload limit
@@ -91,7 +91,7 @@ A camera no screen has used for 10 s is switched off; a camera that does not ans
 
 ### Alert rules (`core/alerts.py`)
 
-- **Levels:** critical (red): no entry, over speed. Warning (amber): speed limits, give way, crossing, road works,
+- **Levels:** critical (red): no entry, STOP, over speed. Warning (amber): speed limits, give way, crossing, road works,
   roundabout, turn right, no stopping. Info (blue): parking, truck and goods signs.
 - A sign becomes an alert when it is seen in **3 of the last 5 pictures**, at most once per 10 s (cooldown).
 - **Over speed:** more than 5 km/h over the confirmed limit, 8 s after a new limit, repeated at most every 20 s.
@@ -115,7 +115,7 @@ The pages never write SQL; they call the functions in `core/data.py`. Moving to 
 ### Retraining export (Admin > Alerts > Retraining ZIP)
 
 Downloads the pictures to label again (alerts marked **Wrong** and **missed-sign** reports) in YOLO format:
-`images/`, empty `labels/`, `review.csv` (what the model said), `data.yaml` (the 16 classes) and a README.
+`images/`, empty `labels/`, `review.csv` (what the model said), `data.yaml` (the 24 signs) and a README.
 Upload it to Roboflow, draw the right boxes, add the pictures to the training dataset and train the model again.
 
 ## ESP32-CAM
@@ -136,8 +136,23 @@ on a demo frame, "speed limit 50" drops from 0.65 to 0.39 at JPEG quality 75, un
 
 ## The model
 
-`models/best.pt` (22.5 MB) is the trained model: YOLOv8s, 16 Tunisian road signs, the best epoch (43) of an 83-epoch
-training run. Every car uses it ("v8s best"). Any other `.pt` file copied into `models/` is listed in the Model lab.
+Two trained YOLOv8s models; the admin chooses one for each car (Admin > Customers):
+
+| Car choice | File | Signs | Notes |
+|---|---|---|---|
+| **v8s best** | `models/best.pt` | 16 | best epoch (43) of an 83-epoch training run; the default |
+| **v8s v2** | `models/best_v2.pt` | 24: adds STOP and speed limits 20, 40, 60, 70, 80, 90, 100 | fine-tuned from `best.pt` on a bigger dataset (dataset_v2) |
+
+Same pictures for both (the 11 test and 21 validation pictures, the 16 signs both know; small sets, so the numbers are noisy):
+
+| | v8s best | v8s v2 |
+|---|---|---|
+| test set mAP50 / mAP50-95 | 0.648 / 0.452 | 0.827 / 0.693 |
+| validation set mAP50 / mAP50-95 | 0.872 / 0.645 | 0.843 / 0.647 |
+| at confidence 0.40: signs found / wrong boxes | 22 of 39 / 4 | 25 of 39 / 8 |
+| one picture on the RTX 4060 | about 10 ms | about 11 ms |
+
+The 8 new signs have no test pictures here yet. Any other `.pt` file copied into `models/` is listed in the Model lab.
 
 On the RTX 4060 one picture takes about 10 ms (about 240 ms on the CPU). The Model lab (admin) tests any model file on a
 demo frame or an uploaded picture and shows the saved test scores. `python tools/detect.py` runs the model alone on a camera,
@@ -151,8 +166,10 @@ video, picture or the ESP stream.
   A tablet opening the app over Wi-Fi gets no GPS, so no over-speed alerts.
 - **Tablet setup not done:** where the app runs in the car (laptop, small box or server), adding it to the tablet's
   home screen, screen pinning and the firewall are still to decide and set up.
-- **Accuracy:** on the 11 demo frames the model finds 7 of the 14 labelled signs at confidence 0.40
-  (for example "speed limit 30" on frame_04 scores 0.37). More training pictures are the fix (Retraining export).
+- **Accuracy:** on the 11 demo frames "v8s best" finds 7 of the 14 labelled signs at confidence 0.40 and "v8s v2" 9
+  (for example "speed limit 30" on frame_04 is missed by both). More training pictures are the fix (Retraining export).
+- **v8s v2:** it was trained with pictures flipped left-right, which can confuse "turn right" with a turn-left sign. Test it
+  on real drives before making it the default.
 - **ESP32-CAM:** not yet tested on real signs or in a car. It needs a steady 5 V, 2 A supply, or it restarts.
   `alama1234` is a weak Wi-Fi password: change it in `esp32cam.ino` (and on the computer) before real use.
 - **Demo accounts:** their passwords are shown on the sign-in page. Replace them before real use.

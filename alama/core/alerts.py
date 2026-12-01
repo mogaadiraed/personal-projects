@@ -1,17 +1,21 @@
-"""Alert rules: the 16 signs, their level, what the car says, and when a sign counts as confirmed."""
+"""Alert rules: the 24 signs, their level, what the car says, and when a sign counts as confirmed."""
 import re
 from collections import deque
 
 CLASSES = ["give way", "no entry", "no parking", "no stopping", "no trucks", "no vehicles carrying dangerous goods",
            "no vehicles carrying explosives", "no vehicles carrying water pollutants", "parking zone", "pay parking zone",
-           "pedestrian crossing ahead", "road works", "roundabout", "speed limit 30", "speed limit 50", "turn right"]
+           "pedestrian crossing ahead", "road works", "roundabout", "speed limit 30", "speed limit 50", "turn right",
+           # the 8 signs added by the v2 model (models/best_v2.pt); new signs go at the end, so the numbers above never change
+           "STOP", "speed limit 20", "speed limit 40", "speed limit 60", "speed limit 70", "speed limit 80", "speed limit 90",
+           "speed limit 100"]
 LEVELS = {k: {"label": k.title()} for k in ("critical", "warning", "info")}    # most severe first
 LEVEL_RANK = {k: i for i, k in enumerate(LEVELS)}
-CRITICAL = {"no entry", "over speed"}                                         # every sign not listed is "info"
-WARNING = {"speed limit 30", "speed limit 50", "give way", "pedestrian crossing ahead", "road works", "roundabout",
-           "turn right", "no stopping"}
+CRITICAL = {"no entry", "STOP", "over speed"}                                 # every sign not listed is "info"
+WARNING = {*(f"speed limit {n}" for n in (20, 30, 40, 50, 60, 70, 80, 90, 100)), "give way", "pedestrian crossing ahead",
+           "road works", "roundabout", "turn right", "no stopping"}
 VOICE = {"give way": "Give way ahead", "no vehicles carrying dangerous goods": "No dangerous goods vehicles",
-         "pay parking zone": "Paid parking zone", "road works": "Road works ahead", "roundabout": "Roundabout ahead"}
+         "pay parking zone": "Paid parking zone", "road works": "Road works ahead", "roundabout": "Roundabout ahead",
+         "STOP": "Stop sign ahead"}
 
 
 def level_of(label):

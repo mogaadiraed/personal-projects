@@ -90,7 +90,7 @@ with tab_s:
             pick = c2.selectbox("Model", MODELS, index=MODELS.index(s["model"]) if s["model"] in MODELS else 0, key=f"model_{sid}")
             if c3.button("Save", width="stretch", disabled=pick == s["model"]):
                 data.set_model(sid, pick)
-                st.toast(f"{sid} will use {pick} from its next trip.", icon=":material/check:")
+                st.toast(f"{sid} now uses {pick}. An open Live drive page switches within a few seconds.", icon=":material/check:")
                 st.rerun()
             if c4.button("Reset password", width="stretch", icon=":material/key:"):
                 show_once(f"New tablet password for {sid}", sid, data.reset_password(sid), "The tablet must sign in again.")

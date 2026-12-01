@@ -93,6 +93,7 @@ button[kind="secondary"],[data-testid^="stBaseButton-secondary"]{font-weight:600
 .bx span.r{left:auto;right:-2.5px}
 .speedbox{display:flex;align-items:center;gap:14px}
 .sign{width:clamp(64px,12cqw,124px);aspect-ratio:1;border-radius:50%;border:clamp(7px,1.25cqw,13px) solid #e0383f;background:#fff;color:#111;display:grid;place-items:center;font:800 clamp(24px,5cqw,52px)/1 Arial,Helvetica,sans-serif;flex:none;box-shadow:0 14px 28px -10px rgba(0,0,0,.65)}
+.sign.d3{font-size:clamp(18px,3.7cqw,39px)}   /* 3 digits (100) */
 .sign.pop{animation:pop .55s cubic-bezier(.2,1.5,.4,1)}
 .sign.none{width:58px;border:2px dashed rgba(255,255,255,.5);background:rgba(6,20,58,.45);color:rgba(255,255,255,.8);box-shadow:none;font:600 24px var(--display)}
 @keyframes pop{0%{transform:scale(.4) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}

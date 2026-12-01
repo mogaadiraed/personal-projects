@@ -176,6 +176,10 @@ def live_panel():
     read_gps(ui.live_link(gps=not simulated))
     cam = camera.get(cam_source)
     view = look(cam, now)
+    if now - L.get("model_check", 0) > 3:                  # the admin gave this car another model: reload the page to use it
+        L["model_check"] = now
+        if data.system(user["id"])["model"] != car["model"]:
+            st.rerun()
     sound_on, voice_on = P["sound"] and not L["muted"], P["voice"] and not L["muted"]
     sound = "muted" if L["muted"] else ("voice + beep" if voice_on else "beep" if sound_on else "off")
     col_stage, col_side = st.columns([3.2, 1.2], gap="medium")

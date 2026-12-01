@@ -111,7 +111,7 @@ for role, pages in PAGES.items():
                 images = [n for n in names if n.startswith("images/")]
                 review = list(csv.reader(io.StringIO(z.read("review.csv").decode())))
                 need(len(images) == len(todo) == len(review) - 1 and len([n for n in names if n.startswith("labels/")]) == len(todo)
-                     and "nc: 16" in z.read("data.yaml").decode(),
+                     and "nc: 24" in z.read("data.yaml").decode(),
                      f"retraining ZIP: {len(images)} pictures (wrong + missed) with label files, review.csv, data.yaml")
         if page == "views/model_lab.py":
             click(at, "Run the model"); ok(at, "admin: run the model")

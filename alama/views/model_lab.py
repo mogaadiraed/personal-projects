@@ -31,6 +31,8 @@ with left, ui.panel("lab-ctl"):
     kind_note = {"recommended": ("Recommended", ""), "base": ("Not trained on signs", "warn"),
                  "ok": ("Trained model", "")}[m["kind"]]
     st.html(ui.note(f'<b>{kind_note[0]}.</b> {escape(m["note"] or "Trained weights.")} · {m["size_mb"]} MB', kind_note[1]))
+    st.caption("Testing only: this does not change any car. To give a car this model: **Customers > Manage a car system "
+               "> Model > Save**.")
     conf = st.slider("Confidence threshold", 0.05, 0.95, data.detect_settings()["conf"], 0.05,
                      help="Boxes below this confidence are dropped. Same setting as in the car.")
     src = st.segmented_control("Image", ["Demo frames", "Upload"], default="Demo frames", key="lab_src")
