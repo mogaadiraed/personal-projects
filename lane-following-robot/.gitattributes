@@ -1,0 +1,10 @@
+# Keep LF line endings: the ROS 2 package and the shell scripts are read from WSL (Linux)
+* text=auto eol=lf
+*.ttt binary
+*.ttm binary
+*.png binary
+*.jpg binary
+*.gif binary
+*.mp4 binary
+*.pdf binary
+*.pptx binary

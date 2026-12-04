@@ -1,0 +1,32 @@
+# ROS 2 build artefacts (if the workspace is ever built inside this folder)
+build/
+install/
+log/
+__pycache__/
+*.pyc
+
+# Outputs written by the launch files (demo video, metrics CSV)
+lane_bot_project/demo/
+
+# Models, datasets, training runs, recordings (large; downloaded separately)
+*.pt
+*.onnx
+dataset/
+runs/
+rosbag*/
+*.db3
+*.mcap
+
+# CoppeliaSim backups
+*.ttt.bak
+
+# Office lock files, Node modules
+~$*
+node_modules/
+
+# OS / editor
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

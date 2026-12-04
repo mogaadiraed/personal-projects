@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>lane_bot</name>
+  <version>0.1.0</version>
+  <description>Lane-following robot with object detection, simulated in CoppeliaSim (digital twin)</description>
+  <maintainer email="you@example.com">Raed Mogaadi</maintainer>
+  <license>MIT</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>rosgraph_msgs</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <!-- Python libraries installed with pip in the virtual environment:
+       opencv-python, numpy<2, ultralytics, torch, torchvision, coppeliasim-zmqremoteapi-client -->
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
