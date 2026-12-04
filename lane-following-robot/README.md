@@ -29,8 +29,6 @@ Institute of Technological Studies of Bizerte (ISET Bizerte), Advanced Robotics 
 ```
 .
 ├── README.md                              this file: setup + run
-├── Report_LaneFollowingRobot.pdf          project report
-├── Presentation_LaneFollowingRobot.pptx   oral presentation (20 slides)
 ├── Demo_LaneFollowingRobot.mp4            demo video of the final simulation (2 min 40 s)
 ├── lane_bot_project/                      everything needed to run the simulation
 │   ├── ros2_ws/src/lane_bot/              ROS 2 package: nodes + launch files
@@ -52,7 +50,7 @@ Institute of Technological Studies of Bizerte (ISET Bizerte), Advanced Robotics 
 | Crossing pedestrian | stops 1.5–1.6 m from him, waits, drives on once he has crossed |
 | Pedestrian beside the lane | no stop |
 
-Full numbers and how they were measured: Chapter 3 of the [project report](Report_LaneFollowingRobot.pdf).
+All values were measured in simulation: CoppeliaSim Edu 4.10, ROS 2 Jazzy in WSL2, CPU only.
 
 ---
 

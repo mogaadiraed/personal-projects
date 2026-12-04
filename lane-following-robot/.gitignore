@@ -30,3 +30,7 @@ node_modules/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Report and presentation: kept on this PC, not in git
+Report_LaneFollowingRobot.pdf
+Presentation_LaneFollowingRobot.pptx
